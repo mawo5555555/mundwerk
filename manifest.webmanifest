@@ -1,9 +1,11 @@
 {
-  "name": "Mundwerk Gerätetest",
+  "name": "Mundwerk",
   "short_name": "Mundwerk",
+  "description": "Englisch lernen: einstufen, wiederholen, sprechen.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#07090c",
   "theme_color": "#07090c",
   "lang": "de",

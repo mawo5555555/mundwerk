@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mundwerk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<title>Mundwerk Gerätetest</title>
+</head>
+<body>
+<div id="app">
+  <header id="kopf">
+    <div class="marke-links"><b>MUNDWERK</b><span class="version" id="version">v0.1.3</span></div>
+    <div id="titel">Sprechen</div>
+    <div class="marke-rechts"><span class="status" id="netz"><i></i><span>online</span></span></div>
+  </header>
+
+  <main id="seiten">
+    <!-- ============ SPRECHEN ============ -->
+    <section class="seite an aktiv" id="s-sprechen">
+      <div class="innen">
+        <div class="szene glas einblenden">
+          <div class="szene-kopf">
+            <span class="chip blau">Szenario · Im Restaurant · A1/A2</span>
+            <span class="zaehler"><span id="satz-nr">1</span> / <span id="satz-max">6</span></span>
+          </div>
+          <div class="punkte" id="punkte"></div>
+          <h1 class="satz" id="satz-en">Could I have the menu, please?</h1>
+          <p class="satz-de" id="satz-de">Könnte ich bitte die Speisekarte haben?</p>
+          <div class="tipp" id="tipp"></div>
+          <div class="nav-satz">
+            <button class="rund" id="zurueck" aria-label="Vorheriger Satz"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="rund" id="weiter" aria-label="Nächster Satz"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <div class="schritte">
+          <div class="schritt glas einblenden" style="--v:1">
+            <div class="schritt-kopf"><span class="nr">1</span><b>Hören</b></div>
+            <div class="knopfreihe">
+              <button class="knopf haupt" id="vorlage"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>Vorlage</button>
+              <button class="knopf" id="langsam"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>Langsam</button>
+            </div>
+          </div>
+
+          <div class="schritt glas einblenden" style="--v:2">
+            <div class="schritt-kopf"><span class="nr">2</span><b>Nachsprechen</b><span class="klein" id="modus-info"></span></div>
+            <div class="aufnahme-zone">
+              <button id="mikro" class="mikro" aria-label="Aufnahme starten">
+                <span class="ring r1"></span><span class="ring r2"></span>
+                <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+              <div class="pegel" id="pegel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="hinweis" id="mikro-hinweis">Tippen, Satz sprechen, nochmal tippen.</p>
+            </div>
+            <div class="modi" role="radiogroup" aria-label="Prüfart">
+              <button class="modus an" data-modus="selbst">Selbst vergleichen</button>
+              <button class="modus" data-modus="apple">Apple-Erkennung</button>
+              <button class="modus" data-modus="whisper">Whisper (Gerät)</button>
+            </div>
+          </div>
+
+          <div class="schritt glas einblenden" style="--v:3">
+            <div class="schritt-kopf"><span class="nr">3</span><b>Vergleichen</b></div>
+            <div class="knopfreihe">
+              <button class="knopf" id="ich" disabled><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>Ich</button>
+              <button class="knopf" id="abwechselnd" disabled><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Vorlage → Ich</button>
+            </div>
+            <div class="kurve-box">
+              <canvas id="kurve" width="640" height="200" aria-label="Satzmelodie"></canvas>
+              <div class="legende"><span><i class="blau-bg"></i>Vorlage</span><span><i class="gruen-bg"></i>Du</span><span class="dim">Satzmelodie</span></div>
+            </div>
+          </div>
+
+          <div class="schritt glas einblenden ergebnis" id="ergebnis" style="--v:4" hidden>
+            <div class="ergebnis-reihe">
+              <svg class="ring-wert" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" class="ring-hg"/>
+                <circle cx="60" cy="60" r="50" class="ring-vg" id="ring-vg"/>
+              </svg>
+              <div class="ring-zahl" id="ring-zahl">–</div>
+              <div class="ergebnis-text">
+                <b id="erg-titel">Gut gemacht</b>
+                <p id="erg-text" class="dim"></p>
+              </div>
+            </div>
+            <div class="woerter" id="woerter"></div>
+            <div class="knopfreihe selbst" id="selbst-bewertung" hidden>
+              <button class="knopf" data-b="3">😀 Klingt gleich</button>
+              <button class="knopf" data-b="2">🙂 Fast</button>
+              <button class="knopf" data-b="1">🔁 Noch üben</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTS ============ -->
+    <section class="seite" id="s-tests">
+      <div class="innen">
+        <div class="glas karte einblenden">
+          <b>Dein Gerät</b>
+          <div id="geraet" class="geraet dim"></div>
+          <p class="warn" id="installiert-hinweis" hidden>Für Push und die echten Werte bitte über <b>Teilen → Zum Home-Bildschirm</b> installieren und von dort öffnen.</p>
+        </div>
+        <div id="testliste"></div>
+        <div class="knopfreihe unten-reihe">
+          <button class="knopf haupt" id="senden" hidden></button>
+          <button class="knopf" id="kopieren"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>Kopieren</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGBUCH ============ -->
+    <section class="seite" id="s-logbuch">
+      <div class="innen">
+        <div class="glas karte einblenden">
+          <b>Logbuch</b>
+          <p class="dim klein">Alles, was die App gemacht hat – hilft bei der Fehlersuche.</p>
+          <ul id="logliste" class="logliste"></ul>
+          <div class="knopfreihe"><button class="knopf" id="log-leeren">Logbuch leeren</button></div>
+        </div>
+        <div class="glas karte einblenden">
+          <b>Versionen</b>
+          <ul class="logliste">
+            <li><span class="zeit">v0.1.3 · 08.12.2026</span>Online-Fassung: Vorlage über die britische Stimme des Geräts, Ergebnisse per „Kopieren“.</li>
+            <li><span class="zeit">v0.1.3 · 07.12.2026</span>Name: Mundwerk.</li>
+            <li><span class="zeit">v0.1.1 · 07.12.2026</span>Neues App-Icon: Glas-Sprechblase mit Klangwelle.</li>
+            <li><span class="zeit">v0.1.0 · 07.12.2026</span>Erster Gerätetest: Sprechübungen (Vorlage, Aufnahme, Satzmelodie, 3 Prüfarten), 5 Gerätetests, Ergebnis an den Mac.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="leiste" aria-label="Bereiche">
+    <span class="zeiger" id="zeiger"></span>
+    <button class="an" data-seite="sprechen" data-titel="Sprechen"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Sprechen</button>
+    <button data-seite="tests" data-titel="Gerätetest"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg>Tests</button>
+    <button data-seite="logbuch" data-titel="Logbuch"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Logbuch</button>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

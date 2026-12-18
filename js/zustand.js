@@ -4,7 +4,7 @@ import { neueKarte, bewerte, abrufbarkeit, faellig, tagesEnde, eingestufteKarte,
 import { WOERTER } from '../data/woerter.js';
 import { SPRECHSAETZE } from '../data/restaurant.js';
 
-export const VERSION = 'v0.2.0';
+export const VERSION = 'v0.2.1';
 export const Z = { profil: null, karten: new Map() };
 export const wort = new Map(WOERTER.map(w => [w.id, w]));
 export const satz = new Map(SPRECHSAETZE.map(s => [s.id, s]));

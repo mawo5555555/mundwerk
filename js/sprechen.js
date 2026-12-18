@@ -129,7 +129,7 @@ let whisper = null, whisperLaedt = null;
 function whisperLaden(fortschritt) {
   if (whisper) return Promise.resolve(whisper);
   return whisperLaedt ||= (async () => {
-    const tf = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+    const tf = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
     tf.env.allowLocalModels = false;
     whisper = await tf.pipeline('automatic-speech-recognition', 'onnx-community/whisper-tiny.en', {
       dtype: 'q8', device: 'wasm',

@@ -1,6 +1,6 @@
 /* Mundwerk – Service Worker: App-Hülle und Audiopaket vorab speichern, danach alles aus dem Speicher.
    Bei jeder Änderung an Dateien VERSION hochzählen. */
-const VERSION = 'v0.2.0';
+const VERSION = 'v0.2.1';
 const HUELLE = 'mundwerk-app-' + VERSION;
 const AUDIO = 'mundwerk-audio-' + VERSION;
 const EXTERN = 'mundwerk-extern';

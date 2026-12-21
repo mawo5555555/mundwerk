@@ -86,7 +86,6 @@ async function start() {
   if ('serviceWorker' in navigator) {
     const hatte = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(e => db.log('Service Worker: ' + e.message, true));
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hatte) toast('Neue Version geladen – beim nächsten Öffnen aktiv.', 4000); });
   }
   try {
     await profilLaden();
